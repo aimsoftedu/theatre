@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll(['name', 'mobile', 'status', 'createdAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.mobile is string && data.mobile.size() >= 7 && data.mobile.size() <= 25
+        && (!('email' in data) || (data.email is string && data.email.size() <= 160))
+        && (!('organisation' in data) || (data.organisation is string && data.organisation.size() <= 160))
+        && (!('location' in data) || (data.location is string && data.location.size() <= 160))
+        && (!('message' in data) || (data.message is string && data.message.size() <= 2000))
+        && data.status == 'New';
+    }
+
+    // Public CMS documents (settings, hero, homepageSections, pages, seo)
+    match /cms/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Projects: Public can read published projects; Admin has full control
+    match /projects/{projectId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Gallery: Public can read published items; Admin has full control
+    match /gallery/{itemId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Centralised Media Library: Admin-only write, public read for active media metadata
+    match /media/{mediaId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Customer Enquiries: Public can create valid enquiries; only Admin can read/update/delete
+    match /enquiries/{enquiryId} {
+      allow create: if isValidEnquiry(request.resource.data);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Deny all other paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

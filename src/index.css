@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #0F2347;
+  --color-accent: #0099FF;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-text: #0F172A;
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-size-base: 16px;
+  --btn-radius: 9999px;
+}
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-heading);
+}
+
+/* Soft luminous editorial backdrop inspired by Website Reference */
+.bg-luminous-mesh {
+  background:
+    radial-gradient(60% 55% at 15% 15%, rgba(0, 153, 255, 0.13) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(50% 50% at 88% 20%, rgba(56, 189, 248, 0.12) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(55% 50% at 75% 88%, rgba(255, 168, 122, 0.14) 0%, rgba(255, 255, 255, 0) 72%),
+    var(--color-background, #F8FAFC);
+}
+
+.glass-badge {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 32px -8px rgba(15, 35, 71, 0.1);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border-radius: var(--btn-radius);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -6px rgba(0, 153, 255, 0.42);
+}
+
+.btn-outline {
+  border: 1.5px solid rgba(15, 35, 71, 0.22);
+  color: var(--color-primary);
+  border-radius: var(--btn-radius);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+  background-color: rgba(0, 153, 255, 0.06);
+}
+
+/* Kinetic marquee inspired by Website Animation reference */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth image reveal hover zoom */
+.img-zoom {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .img-zoom {
+  transform: scale(1.06);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
