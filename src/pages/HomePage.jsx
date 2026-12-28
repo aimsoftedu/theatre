@@ -567,7 +567,6 @@ export default function HomePage() {
         );
 
       default:
-        // Custom section created dynamically via Admin Dashboard
         return (
           <section key={section.id} style={sectionStyle} className="py-20 sm:py-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -613,8 +612,26 @@ export default function HomePage() {
       {/* 1. Scroll-Controlled Cinematic Hero */}
       <ScrollHero hero={hero} />
 
-      {/* Kinetic Typography Strip inspired by Website Animation */}
-      <div className="bg-white border-y border-slate-200/70 py-5 overflow-hidden select-none">
+      {/* 2. Dedicated Intro Section Below Hero (Subheading & Description moved out of video) */}
+      {(hero?.subheading || hero?.description) && (
+        <section className="bg-white py-14 sm:py-20 border-b border-slate-200/70">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 reveal-up">
+            {hero?.subheading && (
+              <h2 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-[var(--color-primary,#0F2347)] leading-snug">
+                {hero.subheading}
+              </h2>
+            )}
+            {hero?.description && (
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto">
+                {hero.description}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* Kinetic Typography Strip */}
+      <div className="bg-slate-50/70 border-b border-slate-200/70 py-5 overflow-hidden select-none">
         <div className="animate-marquee flex items-center gap-10 whitespace-nowrap font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900/15">
           {[1, 2].map((dup) => (
             <div key={dup} className="flex items-center gap-10">

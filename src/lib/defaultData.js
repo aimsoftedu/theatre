@@ -95,7 +95,7 @@ export const DEFAULT_HERO = {
   textColor: '#FFFFFF',
   textAlignment: 'left', // 'left' | 'center' | 'right'
   overlayColor: '#09152B',
-  overlayOpacity: 0.42,
+  overlayOpacity: 0,
 };
 
 export const DEFAULT_HOMEPAGE_SECTIONS = [
