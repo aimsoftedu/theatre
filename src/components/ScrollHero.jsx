@@ -155,6 +155,10 @@ export default function ScrollHero({ hero }) {
   const revealWindow = 0.82;
   const overlayOpacity = hero.overlayOpacity ?? 0;
 
+  // Center first-frame scroll cue fades out cleanly as soon as the user begins scrolling
+  const showFirstFrameCue = !reducedMotion && progress < 0.04;
+  const cueOpacity = Math.max(0, Math.min(1, 1 - progress / 0.035));
+
   return (
     <section
       ref={sectionRef}
@@ -191,9 +195,157 @@ export default function ScrollHero({ hero }) {
         />
       )}
 
+      {/* Centered First-Frame 2D Thin-Line Scroll Prompt (Mouse on Desktop/Laptop, Swipe-Up Touch on Tablet/Mobile) */}
+      {showFirstFrameCue && (
+        <div
+          className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center transition-opacity duration-300"
+          style={{ opacity: cueOpacity }}
+          aria-hidden="true"
+        >
+          {/* Desktop & Laptop: Ultra-thin 2D Mouse Scroll Animation */}
+          <div className="scroll-cue-desktop flex-col items-center gap-2.5 px-5 py-4 rounded-3xl bg-slate-950/28 backdrop-blur-[4px] border border-white/20 shadow-lg">
+            <svg
+              width="40"
+              height="68"
+              viewBox="0 0 40 68"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]"
+            >
+              {/* Thin mouse body outline */}
+              <rect
+                x="7"
+                y="2"
+                width="26"
+                height="42"
+                rx="13"
+                stroke="#FFFFFF"
+                strokeWidth="1.25"
+              />
+              {/* Thin top center seam */}
+              <line
+                x1="20"
+                y1="2"
+                x2="20"
+                y2="13"
+                stroke="#FFFFFF"
+                strokeWidth="1"
+                strokeOpacity="0.45"
+              />
+              {/* Animated scroll wheel dot */}
+              <g className="animate-mouse-wheel">
+                <line
+                  x1="20"
+                  y1="11"
+                  x2="20"
+                  y2="16.5"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </g>
+              {/* Thin cascading scroll arrows below mouse */}
+              <path
+                d="M15.5 51L20 55.5L24.5 51"
+                stroke="#FFFFFF"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="animate-chevron-1"
+              />
+              <path
+                d="M15.5 58L20 62.5L24.5 58"
+                stroke="#FFFFFF"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="animate-chevron-2"
+              />
+            </svg>
+            <span
+              className="text-[11px] font-medium uppercase tracking-[0.22em] text-white"
+              style={{ textShadow: '0 1px 8px rgba(0,0,0,0.85)' }}
+            >
+              Scroll Down
+            </span>
+          </div>
+
+          {/* Tablet & Mobile: Ultra-thin 2D Touch Swipe-Up Animation */}
+          <div className="scroll-cue-touch flex-col items-center gap-2.5 px-5 py-4 rounded-3xl bg-slate-950/28 backdrop-blur-[4px] border border-white/20 shadow-lg">
+            <svg
+              width="48"
+              height="68"
+              viewBox="0 0 48 68"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]"
+            >
+              {/* Upward directional thin chevrons */}
+              <path
+                d="M19 14L24 9L29 14"
+                stroke="#FFFFFF"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="animate-chevron-2"
+              />
+              <path
+                d="M19 21L24 16L29 21"
+                stroke="#FFFFFF"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="animate-chevron-1"
+              />
+
+              {/* Animated upward swiping fingertip + ripple */}
+              <g className="animate-swipe-up">
+                {/* Soft touch ripple ring */}
+                <circle
+                  cx="24"
+                  cy="34"
+                  r="6"
+                  stroke="#FFFFFF"
+                  strokeWidth="1"
+                  strokeOpacity="0.65"
+                  className="animate-touch-ripple"
+                />
+                {/* Thin-line 2D index finger & hand outline */}
+                <path
+                  d="M21.5 46V33.5C21.5 32.1 22.6 31 24 31C25.4 31 26.5 32.1 26.5 33.5V43.5"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M26.5 41.5C26.5 40.3 27.5 39.5 28.7 39.5C29.9 39.5 30.8 40.4 30.8 41.6V44.5"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M30.8 43C30.8 41.9 31.7 41 32.8 41C33.9 41 34.8 41.9 34.8 43V50C34.8 55.2 31.2 59 25.8 59C21.2 59 18.2 56.2 16.5 52.2L14.8 48.2C14.2 46.9 14.9 45.4 16.2 44.9C17.4 44.4 18.7 45 19.3 46.1L21.5 49"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </g>
+            </svg>
+            <span
+              className="text-[11px] font-medium uppercase tracking-[0.22em] text-white"
+              style={{ textShadow: '0 1px 8px rgba(0,0,0,0.85)' }}
+            >
+              Swipe Up
+            </span>
+          </div>
+        </div>
+      )}
+
       {/* Lower-Third Layout: Scroll-Revealed Heading -> Stage Bar -> Bottom CTA Buttons */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-7 sm:pb-10 pt-24">
-        {/* Heading positioned directly above the progress bar (where buttons previously sat) */}
+        {/* Heading positioned directly above the progress bar */}
         <div className={`flex flex-col max-w-4xl mb-6 ${alignClass}`}>
           <h1
             className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight flex flex-wrap gap-x-[0.28em] gap-y-1"
@@ -270,7 +422,7 @@ export default function ScrollHero({ hero }) {
           </div>
         )}
 
-        {/* CTA Buttons positioned in the bottom-left green-marked zone */}
+        {/* CTA Buttons positioned at the bottom-left */}
         <div className="flex flex-wrap items-center gap-3.5 pt-1">
           {renderActionBtn(hero.primaryButtonText, hero.primaryButtonLink, 'primary')}
           {renderActionBtn(hero.secondaryButtonText, hero.secondaryButtonLink, 'secondary')}

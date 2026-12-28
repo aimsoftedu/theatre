@@ -22,21 +22,13 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 py-3 px-4 sm:px-6">
       <div className="mx-auto max-w-7xl h-16 flex items-center justify-between px-4 sm:px-6 rounded-full bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-pill">
-        {/* Official Logo */}
-        <Link to="/" className="flex items-center gap-3 shrink-0 group">
+        {/* Official Horizontal Logo */}
+        <Link to="/" className="flex items-center shrink-0 group">
           <img
             src={settings?.logoUrl || './assets/logo.png'}
             alt={settings?.siteName || 'AimSoft Edu Theatre'}
-            className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            className="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
-          <div className="hidden sm:flex flex-col leading-tight">
-            <span className="font-display font-extrabold text-[15px] tracking-tight text-[var(--color-primary,#0F2347)]">
-              AIMSOFT
-            </span>
-            <span className="text-[10px] font-bold tracking-[0.22em] text-[var(--color-accent,#0099FF)] uppercase">
-              EDU THEATRE
-            </span>
-          </div>
         </Link>
 
         {/* Desktop Links — Always crisp & visible at every scroll position */}

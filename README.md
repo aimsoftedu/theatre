@@ -60,7 +60,7 @@ npm run dev
 
 1. Log in to [Cloudinary](https://cloudinary.com/) and copy your **Cloud Name** into `VITE_CLOUDINARY_CLOUD_NAME`.
 2. Go to **Settings → Upload → Upload presets → Add upload preset**:
-   - **Upload preset name**: `aimsoft_edu_theatre_unsigned` (set this in `VITE_CLOUDINARY_UPLOAD_PRESET`).
+   - **Upload preset name**: `edutheatre` (set this in `VITE_CLOUDINARY_UPLOAD_PRESET`).
    - **Signing Mode**: `Unsigned`.
    - **Folder**: Leave dynamic so the app organises uploads automatically into:
      - `aimsoft-edu-theatre/logo`

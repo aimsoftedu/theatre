@@ -180,7 +180,7 @@ export default function AdminDashboard() {
             <img
               src={siteData.settings?.logoUrl || './assets/logo.png'}
               alt="AimSoft"
-              className="h-9 w-9 object-contain bg-white rounded-xl p-1"
+              className="h-9 w-auto max-w-[140px] object-contain bg-white rounded-xl px-2 py-1"
             />
             <div>
               <p className="font-display font-bold text-sm leading-tight">AimSoft Admin</p>

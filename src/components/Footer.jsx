@@ -20,20 +20,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200/70">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-3">
+            <Link to="/" className="inline-flex items-center">
               <img
                 src={settings?.logoUrl || './assets/logo.png'}
                 alt={settings?.siteName || 'AimSoft Edu Theatre'}
                 className="h-12 w-auto object-contain"
               />
-              <div className="flex flex-col leading-tight">
-                <span className="font-display font-extrabold text-lg text-[var(--color-primary,#0F2347)]">
-                  AIMSOFT
-                </span>
-                <span className="text-[11px] font-bold tracking-[0.22em] text-[var(--color-accent,#0099FF)] uppercase">
-                  EDU THEATRE
-                </span>
-              </div>
             </Link>
             <p className="text-sm leading-relaxed text-slate-600 max-w-sm">
               {settings?.companyDescription}

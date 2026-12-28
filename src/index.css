@@ -101,9 +101,116 @@ h1, h2, h3, h4, .font-display {
   transform: scale(1.06);
 }
 
+/* First-frame Hero Scroll Cue Animations (Desktop Mouse vs. Tablet/Mobile Swipe Up) */
+@keyframes mouseWheelScroll {
+  0% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(13px);
+    opacity: 0;
+  }
+}
+
+@keyframes chevronCascade {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+}
+
+@keyframes swipeUpHand {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+
+@keyframes touchRipple {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-mouse-wheel {
+  animation: mouseWheelScroll 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-chevron-1 {
+  animation: chevronCascade 1.8s ease-in-out infinite;
+}
+
+.animate-chevron-2 {
+  animation: chevronCascade 1.8s ease-in-out 0.25s infinite;
+}
+
+.animate-swipe-up {
+  animation: swipeUpHand 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-touch-ripple {
+  transform-origin: center;
+  animation: touchRipple 1.9s ease-out infinite;
+}
+
+/* Device-accurate visibility: Desktop/Laptop shows Mouse, Tablet/Mobile shows Swipe-Up Touch */
+.scroll-cue-desktop {
+  display: none;
+}
+
+.scroll-cue-touch {
+  display: flex;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .scroll-cue-desktop {
+    display: flex;
+  }
+  .scroll-cue-touch {
+    display: none;
+  }
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-mouse-wheel,
+  .animate-chevron-1,
+  .animate-chevron-2,
+  .animate-swipe-up,
+  .animate-touch-ripple {
     animation: none;
   }
   *, *::before, *::after {
