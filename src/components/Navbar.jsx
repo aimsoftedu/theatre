@@ -21,7 +21,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 py-3 px-4 sm:px-6">
-      <div className="mx-auto max-w-7xl h-16 flex items-center justify-between px-4 sm:px-6 rounded-full bg-white/10 backdrop-blur-xl border border-white/30 shadow-pill">
+      <div className="mx-auto max-w-7xl h-16 flex items-center justify-between px-4 sm:px-6 rounded-full bg-white/25 backdrop-blur-xl border border-white/30 shadow-pill">
         {/* Official Horizontal Logo */}
         <Link to="/" className="flex items-center shrink-0 group">
           <img
@@ -75,7 +75,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden mt-2 mx-auto max-w-7xl rounded-3xl bg-white/10 backdrop-blur-2xl border border-white/30 shadow-xl p-4 space-y-2">
+        <div className="md:hidden mt-2 mx-auto max-w-7xl rounded-3xl bg-white/25 backdrop-blur-2xl border border-white/30 shadow-xl p-4 space-y-2">
           {navItems.map((item) => (
             <NavLink
               key={item.id || item.path}
